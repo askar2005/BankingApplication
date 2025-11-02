@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Bank Online</title>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+
+        .main-menu {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .menu-button {
+            background-color: #f0f0f0;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        .menu-button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .content-screen {
+            padding: 30px;
+        }
+
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .submit-button:hover {
+            background-color: #218838;
+        }
+        
+        .message {
+            text-align: center;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: none; /* Hidden by default */
+        }
+        
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="header">
+            <h1>Welcome to Java Bank</h1>
+        </div>
+        
+        <div class="main-menu">
+            <button class="menu-button" onclick="showScreen('create')">Create Account</button>
+            <button class="menu-button" onclick="showScreen('deposit')">Deposit</button>
+            <button class="menu-button" onclick="showScreen('withdraw')">Withdraw</button>
+            <button class="menu-button" onclick="showScreen('balance')">Balance</button>
+        </div>
+        
+        <div class="content-screen">
+
+            <div id="welcome" class="screen active">
+                <h2>Your Secure Banking Solution</h2>
+                <p>Please select an option from the menu above to get started.</p>
+            </div>
+
+            <div id="create" class="screen">
+                <h2>Create New Account</h2>
+                <div class="form-group">
+                    <label for="create-name">Full Name</label>
+                    <input type="text" id="create-name" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="create-deposit">Initial Deposit</label>
+                    <input type="number" id="create-deposit" placeholder="Enter initial deposit amount">
+                </div>
+                <button class="submit-button" onclick="handleCreateAccount()">Create Account</button>
+                <div id="create-message" class="message"></div>
+            </div>
+
+            <div id="deposit" class="screen">
+                <h2>Make a Deposit</h2>
+                <div class="form-group">
+                    <label for="deposit-account">Account Number</label>
+                    <input type="text" id="deposit-account" placeholder="Enter your account number">
+                </div>
+                <div class="form-group">
+                    <label for="deposit-amount">Amount</label>
+                    <input type="number" id="deposit-amount" placeholder="Enter amount to deposit">
+                </div>
+                <button class="submit-button" onclick="handleDeposit()">Submit Deposit</button>
+                <div id="deposit-message" class="message"></div>
+            </div>
+
+            <div id="withdraw" class="screen">
+                <h2>Make a Withdrawal</h2>
+                <div class="form-group">
+                    <label for="withdraw-account">Account Number</label>
+                    <input type="text" id="withdraw-account" placeholder="Enter your account number">
+                </div>
+                <div class="form-group">
+                    <label for="withdraw-amount">Amount</label>
+                    <input type="number" id="withdraw-amount" placeholder="Enter amount to withdraw">
+                </div>
+                <button class="submit-button" onclick="handleWithdraw()">Submit Withdrawal</button>
+                <div id="withdraw-message" class="message"></div>
+            </div>
+            
+            <div id="balance" class="screen">
+                <h2>Check Your Balance</h2>
+                <div class="form-group">
+                    <label for="balance-account">Account Number</label>
+                    <input type="text" id="balance-account" placeholder="Enter your account number">
+                </div>
+                <button class="submit-button" onclick="handleCheckBalance()">Check Balance</button>
+                <div id="balance-message" class="message"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        
+        let accounts = new Map();
+        let nextAccountNumber = 100001;
+        
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.querySelectorAll('.message').forEach(msg => {
+                msg.style.display = 'none'; 
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function showMessage(elementId, message, isError = false) {
+            const messageEl = document.getElementById(elementId);
+            messageEl.textContent = message;
+            messageEl.className = 'message'; 
+            if (isError) {
+                messageEl.classList.add('error');
+            } else {
+                messageEl.classList.add('success');
+            }
+            messageEl.style.display = '';
+        }
+
+        function handleCreateAccount() {
+            const name = document.getElementById('create-name').value;
+            const initialDeposit = parseFloat(document.getElementById('create-deposit').value);
+
+            if (!name || isNaN(initialDeposit)) {
+                showMessage('create-message', 'Error: Please fill in all fields.', true);
+                return;
+            }
+            if (initialDeposit < 0) {
+                showMessage('create-message', 'Error: Initial deposit cannot be negative.', true);
+                return;
+            }
+
+            const accountNumber = String(nextAccountNumber++);
+            
+            const newAccount = {
+                holderName: name,
+                balance: initialDeposit
+            };
+            
+            accounts.set(accountNumber, newAccount);
+
+            showMessage('create-message', `Success, ${name}! Your new account number is ${accountNumber}.`);
+        }
+        
+        // --- THIS FUNCTION IS NOW CHANGED ---
+        function handleDeposit() {
+            const accNum = document.getElementById('deposit-account').value;
+            const amount = parseFloat(document.getElementById('deposit-amount').value);
+
+            const account = accounts.get(accNum); 
+
+            if (!account) {
+                showMessage('deposit-message', 'Error: Account not found.', true);
+                return;
+            }
+            if (isNaN(amount) || amount <= 0) {
+                showMessage('deposit-message', 'Error: Deposit amount must be a positive number.', true);
+                return;
+            }
+
+            account.balance += amount;
+            
+            // This is the new message you wanted
+            showMessage('deposit-message', `Amount Deposited Successfully`);
+        }
+
+        // --- THIS FUNCTION IS ALSO CHANGED ---
+        function handleWithdraw() {
+            const accNum = document.getElementById('withdraw-account').value;
+            const amount = parseFloat(document.getElementById('withdraw-amount').value);
+
+            const account = accounts.get(accNum); 
+
+            if (!account) {
+                showMessage('withdraw-message', 'Error: Account not found.', true);
+                return;
+            }
+            if (isNaN(amount) || amount <= 0) {
+                showMessage('withdraw-message', 'Error: Withdrawal must be a positive number.', true);
+                return;
+            }
+            if (amount > account.balance) {
+                showMessage('withdraw-message', `Error: Insufficient funds. You only have $${account.balance.toFixed(2)}.`, true);
+                return;
+            }
+
+            account.balance -= amount;
+            
+            // This is the new message you wanted
+            showMessage('withdraw-message', `Amount Withdrawn Successfully`);
+        }
+
+        // --- THIS FUNCTION IS UNCHANGED (it correctly shows the balance) ---
+        function handleCheckBalance() {
+            const accNum = document.getElementById('balance-account').value;
+            
+            const account = accounts.get(accNum); 
+
+            if (!account) {
+                showMessage('balance-message', 'Error: Account not found.', true);
+                return;
+            }
+
+            // This correctly shows the full balance details
+            showMessage('balance-message', `Account Holder: ${account.holderName}\nYour current balance is $${account.balance.toFixed(2)}.`);
+        }
+
+    </script>
+
+</body>
+</html>
